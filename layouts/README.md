@@ -24,7 +24,7 @@ estimate's uncertainty; the swerve modules; and graphs of the estimate's error a
 check. [runtime/docs/simulator.md](https://github.com/mikegrundvig/frc-robot-runtime/blob/main/docs/simulator.md#see-it-in-advantagescope) says how to open it and
 what each tab shows.
 
-It's AdvantageScope v27.0.0-alpha-6's format (File > Export Layout...), the release that pairs
+It's AdvantageScope v27.0.0-beta-2's format (File > Export Layout...), the release that pairs
 with the AdvantageKit in `vendordeps/`. Importing it into another version, AdvantageScope warns
 that compatibility isn't guaranteed.
 

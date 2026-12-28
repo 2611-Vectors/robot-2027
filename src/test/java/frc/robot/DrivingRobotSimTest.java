@@ -31,7 +31,7 @@ class DrivingRobotSimTest {
     sim.run(1.5);
     Pose2d end = sim.simulation().truePose();
 
-    double back = start.getX() - end.getX(); // toward the blue drivers, the field's -x
+    double back = end.getX() - start.getX(); // toward the blue drivers, the field's +x
     double sideways = Math.abs(end.getY() - start.getY());
     assertThat(back).as("no more than 1.5 m/s").isBetween(1.0, 1.5 * 1.5);
     assertThat(sideways).isLessThan(0.1);
