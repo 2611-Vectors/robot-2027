@@ -43,7 +43,7 @@ Java the robot code needs, so no WPILib installer is needed to build, test or si
 ```bash
 ./gradlew ci                        # every check CI runs; green before you push
 ./gradlew test -Pquick --continuous # rerun the tests on every save while you work
-./gradlew run                       # the simulator, driven from Pitwall (http://localhost:5820/#sim)
+./gradlew run                       # the simulator, driven from Pitwall (http://localhost:5840/#sim)
 ./gradlew run -PhwSim               # the real robot's CTRE devices, driven from this laptop
 ./gradlew deploy                    # to Systemcore, after every check passes
 ```
@@ -52,7 +52,7 @@ The team number, 2611, is already stored (`.wpilib/wpilib_preferences.json`).
 
 In IntelliJ, pick **Simulator** in the run menu at the top right and press the green arrow: it
 starts the simulator the same way, without the formatting step (`./gradlew run -Pquick`). No window
-opens: the simulator is driven from a web page, so open http://localhost:5820/#sim once the Run
+opens: the simulator is driven from a web page, so open http://localhost:5840/#sim once the Run
 panel says `Robot program startup complete`. **Simulator with WPILib window** is the same with
 WPILib's own simulator window as well (`-Pgui`); the robot starts enabled there, and while that
 window is open its joysticks are the ones that count.

@@ -1,5 +1,5 @@
 // Simulation: ./gradlew run starts the robot program in the simulator, driven from the Pitwall
-// page's Sim view (http://localhost:5820/#sim): the Driver Station, the keyboard and gamepads,
+// page's Sim view (http://localhost:5840/#sim): the Driver Station, the keyboard and gamepads,
 // pausing and stepping, Stop, and failing the robot's parts (runtime/docs/simulator.md). WPILib's
 // simulator GUI is off unless asked for with -Pgui; while it's open it overwrites the page's
 // joysticks every frame. A real Driver Station can connect to the simulator either way.
@@ -23,8 +23,8 @@
 // Replay a log through the current code: ./gradlew run -Preplay, with AKIT_LOG_PATH naming the log
 // (or the log open in AdvantageScope). Replay runs with every simulation extension off.
 //
-// Pitwall's page is on port 5820. A second simulator beside yours (an agent's, a test of another
-// branch) takes another, so pages already open on 5820 don't reconnect to it:
+// Pitwall's page is on port 5840. A second simulator beside yours (an agent's, a test of another
+// branch) takes another, so pages already open on 5840 don't reconnect to it:
 // ./gradlew run -Ppitwall.port=5920 (0 picks a free one; Pitwall says which it took).
 //
 // Drive a robot's real CTRE devices from this laptop: ./gradlew run -PhwSim -Probot=driving, with
@@ -129,7 +129,7 @@ tasks.named("run") {
     }
     if (pitwallPort != null) {
         // As a plain decimal: Pitwall.start reads it with Integer.getInteger, which takes a leading
-        // zero for octal, so 05920 would fail on its 9 and quietly serve on 5820 after all.
+        // zero for octal, so 05920 would fail on its 9 and quietly serve on 5840 after all.
         systemProperty "pitwall.port", pitwallPort.toInteger().toString()
     }
     def defaults = fileTree("sim") { include "simgui*.json" }

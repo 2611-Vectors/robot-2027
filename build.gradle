@@ -36,7 +36,7 @@ java {
 // GradleRIO reads), or pass -PteamNumber=NNNN to a single deploy.
 deploy {
     targets {
-        systemcore(getTargetTypeClass("SystemCore")) {
+        systemcore(getTargetTypeClass("Systemcore")) {
             team = project.wpilib.getTeamOrDefault(0)
             useDefaultSystemcoreHostName()
             debug = project.wpilib.getDebugOrDefault(false)
@@ -272,7 +272,12 @@ gradle.taskGraph.whenReady { graph ->
     }
 }
 // Every check means ci: the robot program's (and, with -PlocalLibs, the libraries' it builds).
-tasks.matching { it.name == "deploy" }.configureEach {
+// Before every step of a deploy, from finding the robot on: GradleRIO's deploy runs each step as a
+// task of its own and "deploy" itself comes last, so a check on "deploy" alone finishes after the
+// robot is already running the new program.
+tasks.matching {
+    it.name.startsWith("deploy") || it.name.startsWith("discover")
+}.configureEach {
     dependsOn "ci"
 }
 

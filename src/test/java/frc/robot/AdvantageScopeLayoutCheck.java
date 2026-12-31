@@ -22,7 +22,7 @@ import org.wpilib.datalog.DataLogRecord;
  * AdvantageScope, which looks the same as "nothing happened"; a kind of source the tab doesn't know
  * stops AdvantageScope reading the rest of the tab.
  *
- * <p>The layout format and the kinds of source are AdvantageScope v27.0.0-alpha-6's, read at that
+ * <p>The layout format and the kinds of source are AdvantageScope v27.0.0-beta-2's, read at that
  * release: the exported state ({@code src/main/electron/StateTracker.ts}, {@code
  * src/shared/HubState.ts}), the tabs' types ({@code src/shared/TabType.ts}), and each tab's sources
  * ({@code src/hub/controllers/*Controller_Config.ts}). A source's {@code logType} is how

@@ -129,7 +129,7 @@ class DrivingRobotWiringTest {
       new TalonFX(corner.drive(), BUS).getSimState().setRawRotorPosition(0);
       CANcoder cancoder = new CANcoder(corner.cancoder(), BUS);
       cancoder.getSimState().setRawPosition(0);
-      cancoder.getSimState().setMagnetHealth(MagnetHealthValue.Magnet_Green);
+      cancoder.getSimState().setMagnetHealth(MagnetHealthValue.Green);
     }
     new Pigeon2(WIRING.gyro().id(), BUS).getSimState().setRawYaw(0);
 
